@@ -1,0 +1,619 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#100d0b">
+
+    <meta
+        name="description"
+        content="DOOM 1.0 – Dragon Wars, a dark fantasy turn-based RPG."
+    >
+
+    <title>DOOM 1.0 — Dragon Wars</title>
+
+    <link rel="stylesheet" href="css/app.css">
+</head>
+
+<body>
+
+    <div class="embers" aria-hidden="true"></div>
+
+    <!-- HEADER -->
+    <header class="topbar">
+
+        <a class="brand" href="./" aria-label="Dragon Wars home">
+            <span class="brand-mark">✦</span>
+            DOOM <span>1.0</span>
+        </a>
+
+        <div class="top-actions">
+
+            <button
+                id="sound-toggle"
+                class="icon-button"
+                aria-label="Toggle music and sound effects"
+                aria-pressed="false"
+                title="Toggle sound"
+            >
+                Music off
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main class="shell">
+
+        <!-- =========================================
+             CHARACTER SELECTION SCREEN
+        ========================================== -->
+
+        <section id="select-screen" class="screen">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">
+                    DRAGON WARS
+                </p>
+
+                <h1>Choose your loadout</h1>
+
+                <p>
+                    Select one warrior, one weapon, and one set of armour.
+                </p>
+
+            </div>
+
+
+            <div id="class-grid" class="class-grid">
+                <p>Loading warriors…</p>
+            </div>
+
+            <noscript>
+                <p>Enable JavaScript in your browser to play Dragon Wars.</p>
+            </noscript>
+
+
+            <!-- WEAPON AND ARMOUR SELECTION -->
+
+            <div class="loadout-panel">
+
+                <div>
+
+                    <label for="weapon-select">WEAPON</label>
+
+                    <select id="weapon-select">
+
+                        <option value="sword">Dragon Sword</option>
+
+                        <option value="spear">Dragon Spear</option>
+
+                        <option value="axe">Dragon Axe</option>
+
+                    </select>
+
+                </div>
+
+
+                <div>
+
+                    <label for="armour-select">ARMOUR</label>
+
+                    <select id="armour-select">
+
+                        <option value="leather">Dragon Leather</option>
+
+                        <option value="chainmail">Dragon Chainmail</option>
+
+                        <option value="plate">Dragon Platemail</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <button
+                id="start-battle"
+                class="primary-button"
+                disabled
+            >
+                START BATTLE <span>→</span>
+            </button>
+
+        </section>
+
+
+        <!-- =========================================
+             BATTLE SCREEN
+        ========================================== -->
+
+        <section id="battle-screen" class="screen hidden">
+
+            <div class="battle-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        CHAPTER II · THE FORGOTTEN WILDS
+                    </p>
+
+                    <h2 id="battle-title" tabindex="-1">
+                        The first encounter
+                    </h2>
+
+                </div>
+
+                <div class="round-pill">
+                    ROUND <b id="round-number">1</b>
+                </div>
+
+            </div>
+
+
+            <!-- PLAYER AND ENEMY ARENA -->
+
+            <div class="arena">
+
+
+                <!-- PLAYER -->
+
+                <article class="combatant player-side">
+
+                    <div id="player-avatar" class="combat-avatar">
+                        ⚔
+                    </div>
+
+
+                    <div class="combatant-info">
+
+                        <span class="side-label">
+                            YOUR WARRIOR
+                        </span>
+
+                        <h3 id="player-name">
+                            Dragon Knight
+                        </h3>
+
+
+                        <!-- PLAYER HEALTH -->
+
+                        <div class="health-meta">
+
+                            <span>HEALTH</span>
+
+                            <b id="player-health-text">
+                                100 / 100
+                            </b>
+
+                        </div>
+
+                        <div class="health-track">
+
+                            <div
+                                id="player-health-bar"
+                                class="health-fill player-fill"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- PLAYER COMBAT STATS -->
+
+                        <div class="combat-stats">
+
+                            <span>
+                                ⚔
+                                <b id="player-attack">24</b>
+                                ATK
+                            </span>
+
+                            <span>
+                                🛡
+                                <b id="player-defence">12</b>
+                                DEF
+                            </span>
+
+                        </div>
+
+
+                        <!-- PLAYER ATTRIBUTE BARS -->
+
+                        <div class="stat-list">
+
+                            <div class="stat-row">
+
+                                <div class="stat-meta">
+                                    <span>STRENGTH</span>
+                                    <b id="player-strength-text">0</b>
+                                </div>
+
+                                <div class="stat-track">
+                                    <div
+                                        id="player-strength-bar"
+                                        class="stat-fill strength-fill"
+                                    ></div>
+                                </div>
+
+                            </div>
+
+
+                            <div class="stat-row">
+
+                                <div class="stat-meta">
+                                    <span>DEXTERITY</span>
+                                    <b id="player-dexterity-text">0</b>
+                                </div>
+
+                                <div class="stat-track">
+                                    <div
+                                        id="player-dexterity-bar"
+                                        class="stat-fill dexterity-fill"
+                                    ></div>
+                                </div>
+
+                            </div>
+
+
+                            <div class="stat-row">
+
+                                <div class="stat-meta">
+                                    <span>LUCK</span>
+                                    <b id="player-luck-text">0</b>
+                                </div>
+
+                                <div class="stat-track">
+                                    <div
+                                        id="player-luck-bar"
+                                        class="stat-fill luck-fill"
+                                    ></div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- VERSUS -->
+
+                <div class="versus">VS</div>
+
+
+                <!-- ENEMY -->
+
+                <article class="combatant enemy-side">
+
+                    <div id="enemy-avatar" class="combat-avatar enemy-avatar">
+                        🐉
+                    </div>
+
+
+                    <div class="combatant-info">
+
+                        <span class="side-label">
+                            YOUR FOE
+                        </span>
+
+                        <h3 id="enemy-name">
+                            Ashen Wyrmling
+                        </h3>
+
+
+                        <!-- ENEMY HEALTH -->
+
+                        <div class="health-meta">
+
+                            <span>HEALTH</span>
+
+                            <b id="enemy-health-text">
+                                85 / 85
+                            </b>
+
+                        </div>
+
+                        <div class="health-track">
+
+                            <div
+                                id="enemy-health-bar"
+                                class="health-fill enemy-fill"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- ENEMY COMBAT STATS -->
+
+                        <div class="combat-stats">
+
+                            <span>
+                                ⚔
+                                <b id="enemy-attack">18</b>
+                                ATK
+                            </span>
+
+                            <span>
+                                THREAT
+                                <b id="enemy-threat">I</b>
+                            </span>
+
+                        </div>
+
+
+                        <!-- ENEMY ATTRIBUTE BARS -->
+
+                        <div class="stat-list">
+
+                            <div class="stat-row">
+
+                                <div class="stat-meta">
+                                    <span>STRENGTH</span>
+                                    <b id="enemy-strength-text">0</b>
+                                </div>
+
+                                <div class="stat-track">
+                                    <div
+                                        id="enemy-strength-bar"
+                                        class="stat-fill strength-fill"
+                                    ></div>
+                                </div>
+
+                            </div>
+
+
+                            <div class="stat-row">
+
+                                <div class="stat-meta">
+                                    <span>DEXTERITY</span>
+                                    <b id="enemy-dexterity-text">0</b>
+                                </div>
+
+                                <div class="stat-track">
+                                    <div
+                                        id="enemy-dexterity-bar"
+                                        class="stat-fill dexterity-fill"
+                                    ></div>
+                                </div>
+
+                            </div>
+
+
+                            <div class="stat-row">
+
+                                <div class="stat-meta">
+                                    <span>LUCK</span>
+                                    <b id="enemy-luck-text">0</b>
+                                </div>
+
+                                <div class="stat-track">
+                                    <div
+                                        id="enemy-luck-bar"
+                                        class="stat-fill luck-fill"
+                                    ></div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- =====================================
+                 BATTLE ACTIONS AND CHRONICLE
+            ====================================== -->
+
+            <div class="battle-lower">
+
+
+                <!-- PLAYER ACTIONS -->
+
+                <section class="action-panel">
+
+                    <div class="panel-title">
+
+                        <span>YOUR ACTION</span>
+
+                        <span
+                            id="turn-indicator"
+                            class="turn-status"
+                        >
+                            YOUR TURN
+                        </span>
+
+                    </div>
+
+
+                    <div class="action-grid">
+
+                        <button
+                            class="action-button"
+                            data-action="quick"
+                        >
+                            <span>⚔</span>
+                            <b>Quick Attack</b>
+                            <small>Reliable damage</small>
+                        </button>
+
+
+                        <button
+                            class="action-button"
+                            data-action="heavy"
+                        >
+                            <span>✹</span>
+                            <b>Heavy Strike</b>
+                            <small>High risk, high damage</small>
+                        </button>
+
+
+                        <button class="action-button" data-action="special">
+                            <span>✦</span>
+                            <b id="special-name">Special Attack</b>
+                            <small id="special-hint"></small>
+                        </button>
+
+                        <button
+                            class="action-button"
+                            data-action="defend"
+                        >
+                            <span>🛡</span>
+                            <b>Defend</b>
+                            <small>Reduce next hit</small>
+                        </button>
+
+
+                        <button
+                            class="action-button"
+                            data-action="potion"
+                        >
+                            <span>✚</span>
+                            <b>Healing Potion</b>
+                            <small id="potion-count">
+                                2 remaining
+                            </small>
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- BATTLE CHRONICLE -->
+
+                <section class="log-panel">
+
+                    <div class="panel-title">
+
+                        <span>BATTLE CHRONICLE</span>
+
+                        <span class="live-dot">● LIVE</span>
+
+                    </div>
+
+                    <div
+                        id="battle-log"
+                        class="battle-log"
+                        aria-live="polite"
+                    >
+                        <p>
+                            The wind carries the smell of ash...
+                        </p>
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- BATTLE FOOTER -->
+
+            <div class="battle-footer">
+
+                <span id="equipment-label">
+                    Dragon Sword · Dragon Leather
+                </span>
+
+                <span>
+                    GOLD <b id="gold-count">0</b>
+                    ·
+                    XP <b id="xp-count">0</b>
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             RESULT SCREEN
+        ========================================== -->
+
+        <section
+            id="result-screen"
+            class="screen result-screen hidden"
+        >
+
+            <p class="eyebrow">
+                THE BATTLE IS OVER
+            </p>
+
+            <div id="result-symbol" class="result-symbol">
+                ✦
+            </div>
+
+            <h2 id="result-title">VICTORY</h2>
+
+            <p id="result-message">
+                The enemy has fallen.
+            </p>
+
+
+            <!-- REWARDS -->
+
+            <div class="reward-row">
+
+                <div>
+                    <b id="reward-gold">+25</b>
+                    <span>GOLD</span>
+                </div>
+
+                <div>
+                    <b id="reward-xp">+40</b>
+                    <span>EXPERIENCE</span>
+                </div>
+
+            </div>
+
+
+            <button id="play-again" class="primary-button">
+                PLAY AGAIN <span>↻</span>
+            </button>
+
+            <button id="change-warrior" class="text-button">
+                CHANGE WARRIOR
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <span>DOOM 1.0 · DRAGON WARS</span>
+
+        <span>FORGED IN THE ASHES</span>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT MODULE -->
+
+    <!-- Load shared data and classes before starting the game. -->
+    <script src="js/data.js" defer></script>
+    <script src="js/combat.js" defer></script>
+    <script src="js/classes/Fighter.js" defer></script>
+    <script src="js/classes/Warrior.js" defer></script>
+    <script src="js/classes/Enemy.js" defer></script>
+    <script src="js/classes/Weapon.js" defer></script>
+    <script src="js/classes/Armour.js" defer></script>
+    <script src="js/classes/AudioManager.js" defer></script>
+    <script src="js/app.js" defer></script>
+
+</body>
+
+</html>
