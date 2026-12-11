@@ -43,3 +43,4 @@ Ice Dragon's **Freeze** skips one enemy turn when it hits a surviving enemy. Aft
 
 Play directly in your browser without downloading
 or installing any software.
+ Thank you for playing.
