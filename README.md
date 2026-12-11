@@ -35,3 +35,11 @@ Ice Dragon's **Freeze** skips one enemy turn when it hits a surviving enemy. Aft
 - Repaired the JavaScript module structure and restored the missing character and equipment classes.
 - Added warrior specials and tested Ice Dragon's Freeze on a hit and a miss.
 - Added an optional arcade-style soundtrack and verified that the music toggle stops it.
+
+
+## 🎮 Play Dragon Wars Online
+
+[▶ Play DOOM 1.0 — Dragon Wars](https://novian333.github.io/warsim-battle/)
+
+Play directly in your browser without downloading
+or installing any software.
